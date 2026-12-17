@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Antony Castellanos · Barbería en Valencia</title>
+<meta name="description" content="AC Barber Club · Antony Castellanos, el mejor barbero de Valencia. Corte y barba 40 €, corte 25 €. Reserva tu cita por SMS.">
+<meta property="og:title" content="Antony Castellanos · Barbería en Valencia">
+<meta property="og:image" content="https://antonycastellanos.com/assets/hero.jpg">
+<meta property="og:url" content="https://antonycastellanos.com">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E💈%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f7f5f0;--surface:#fff;--text:#16140f;--muted:#6b665c;--accent:#a8782a;--line:#e3ded2;--hero:#16140f;--hero-text:#f7f5f0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0d0a;--surface:#181611;--text:#f3efe6;--muted:#a49d8e;--accent:#c9a15a;--line:#2b2820;--hero:#0e0d0a;--hero-text:#f3efe6;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e0d0a;--surface:#181611;--text:#f3efe6;--muted:#a49d8e;--accent:#c9a15a;--line:#2b2820;--hero:#0e0d0a;--hero-text:#f3efe6;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:700;line-height:1.15;margin:0}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+nav b{font-family:'Playfair Display',Georgia,serif;font-size:1.2rem;letter-spacing:.02em}
+nav a.cta{font-size:.85rem}
+.hero{background:linear-gradient(90deg,rgba(14,13,10,.92) 30%,rgba(14,13,10,.55)),url(assets/hero.jpg) center 30%/cover;color:var(--hero-text);padding-bottom:84px}
+.hero .tag{color:var(--accent);letter-spacing:.2em;text-transform:uppercase;font-size:.75rem;font-weight:600;margin-top:72px}
+.hero h1{font-size:clamp(2.4rem,7vw,4.6rem);margin:14px 0 18px;max-width:14ch}
+.hero p{max-width:52ch;color:color-mix(in srgb,var(--hero-text) 75%,transparent);font-size:1.1rem}
+.btn,a.cta{display:inline-block;background:var(--accent);color:#14110b;padding:13px 26px;border-radius:999px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font:600 1rem Inter,sans-serif}
+.hero .btn{margin-top:26px}
+section{padding:76px 0}
+h2{font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:10px}
+.sub{color:var(--muted);margin:0 0 36px;max-width:56ch}
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px}
+.card .p{font-family:'Playfair Display',Georgia,serif;font-size:2.6rem;color:var(--accent);margin:8px 0}
+.card.best{border-color:var(--accent)}
+.gallery{align-items:start;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.gallery img{width:100%;height:auto;border-radius:16px;display:block}
+.ph{aspect-ratio:4/5;border-radius:16px;border:1px dashed var(--line);background:var(--surface);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:.85rem;padding:12px}
+form{display:grid;gap:14px;max-width:520px}
+label{font-size:.85rem;font-weight:500;display:grid;gap:6px}
+input,select{padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:1rem Inter,sans-serif;width:100%}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.note{font-size:.85rem;color:var(--muted)}
+.err{color:#c0392b;font-size:.85rem;min-height:1.2em}
+.cutter{position:relative;height:260vh;padding:0}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--bg)}
+.under{position:absolute;inset:0;display:flex;align-items:center}.under .wrap{width:100%}
+.hair{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--hero-text);background:repeating-linear-gradient(100deg,rgba(255,255,255,.05) 0 2px,transparent 2px 7px),var(--hero);clip-path:inset(0 0 0 0)}
+.hair .tag2{color:var(--accent);letter-spacing:.2em;text-transform:uppercase;font-size:.75rem;font-weight:600;margin-bottom:12px}
+.hair h2{font-size:clamp(2rem,6vw,3.6rem);max-width:16ch;margin:0 auto 14px}
+.hair p{margin:0;opacity:.7}
+.cut-line{position:absolute;left:0;right:0;top:0;height:2px;background:var(--accent);box-shadow:0 0 14px var(--accent);opacity:0;pointer-events:none}
+#clip{position:absolute;left:50%;top:0;width:clamp(60px,9vw,92px);height:auto;opacity:0;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.55));transform:translate(-50%,-100%)}
+@media (prefers-reduced-motion:reduce){.cutter{height:auto}.stage{position:static;height:auto;padding:76px 0}.under{position:static}.hair,#clip,.cut-line{display:none}}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <nav><b>AC Barber Club</b><a class="cta" href="#reservar">Reservar</a></nav>
+    <div class="tag">AC Barber Club · Valencia</div>
+    <h1>El mejor barbero de Valencia.</h1>
+    <p>Antony Castellanos es el barbero más prestigiado de la ciudad: precisión, estilo y atención personalizada en cada corte.</p>
+    <a class="btn" href="#reservar">Reserva tu cita</a>
+  </div>
+</header>
+
+<section id="servicios" class="cutter"><div class="stage"><div class="under"><div class="wrap">
+  <h2>Servicios</h2>
+  <p class="sub">Corte con Antony Castellanos</p>
+  <div class="prices">
+    <div class="card best"><h3>Corte + barba</h3><div class="p">40 €</div><span class="note">Corte de pelo y arreglo de barba, el servicio completo.</span></div>
+    <div class="card"><h3>Corte</h3><div class="p">25 €</div><span class="note">Corte de pelo a medida, con acabado limpio.</span></div>
+  </div>
+</div></div><div class="hair"><div><div class="tag2">Antony Castellanos</div><h2>Deja que Antony haga su trabajo</h2><p>Sigue bajando ↓</p></div></div><div class="cut-line"></div><svg id="clip" viewBox="0 0 80 242" aria-hidden="true"><defs>
+<linearGradient id="gd" x1="0" x2="1"><stop offset="0" stop-color="#6b4710"/><stop offset=".3" stop-color="#f8dd88"/><stop offset=".6" stop-color="#c9953a"/><stop offset="1" stop-color="#6b4710"/></linearGradient>
+<linearGradient id="bk" x1="0" x2="1"><stop offset="0" stop-color="#0a0a09"/><stop offset=".4" stop-color="#2a2925"/><stop offset="1" stop-color="#0a0a09"/></linearGradient>
+<linearGradient id="st" x1="0" x2="1"><stop offset="0" stop-color="#7d7d7d"/><stop offset=".5" stop-color="#f4f4f4"/><stop offset="1" stop-color="#6e6e6e"/></linearGradient></defs>
+<path d="M14 14Q14 0 40 0Q66 0 66 14V74H14Z" fill="url(#bk)"/>
+<circle cx="40" cy="12" r="2.6" fill="#3aa0ff"/><circle cx="40" cy="12" r="5" fill="#3aa0ff" opacity=".25"/>
+<path d="M10 62Q10 42 40 40Q70 42 70 62L68 172Q66 194 40 198Q14 194 12 172Z" fill="url(#gd)"/>
+<rect x="24" y="68" width="32" height="112" rx="16" fill="#0b0a08"/>
+<text transform="translate(40,124) rotate(90)" text-anchor="middle" dominant-baseline="central" textLength="98" lengthAdjust="spacingAndGlyphs" font-size="12" font-style="italic" font-family="'Playfair Display',Georgia,serif" fill="#f0cf78">Antony Castellanos</text>
+<path d="M17 58Q15 110 18 176" stroke="#fff" stroke-opacity=".4" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<rect x="16" y="196" width="48" height="14" rx="3" fill="url(#bk)"/>
+<rect x="62" y="199" width="12" height="7" rx="3.5" fill="url(#gd)"/><circle cx="22" cy="203" r="3.4" fill="url(#gd)"/>
+<rect x="14" y="208" width="52" height="18" fill="url(#st)"/>
+<polygon points="14 226 16 238 18 226 20 238 22 226 24 238 26 226 28 238 30 226 32 238 34 226 36 238 38 226 40 238 42 226 44 238 46 226 48 238 50 226 52 238 54 226 56 238 58 226 60 238 62 226 64 238 66 226" fill="url(#st)"/></svg></div></section>
+
+
+<section id="galeria" style="padding-top:0"><div class="wrap">
+  <h2>La barbería</h2>
+  <p class="sub">Un espacio cuidado, pensado para que te sientas como en casa. Más en <a href="https://www.instagram.com/antonycastellanos_/" target="_blank" rel="noopener">Instagram</a>.</p>
+  <div class="gallery">
+    <img src="assets/barberia-1.jpg" alt="Sillones de barbero dorados frente a una fila de espejos redondos" loading="lazy"><img src="assets/barberia-2.jpg" alt="Interior de la barbería con sillones clásicos, espejos con luces y zona de descanso" loading="lazy"><img src="assets/barberia-3.jpg" alt="Puesto de trabajo con espejo redondo, máquinas y productos" loading="lazy"><img src="assets/barberia-4.jpg" alt="Zona de espera con televisión, plantas y espejos con luces" loading="lazy"></div>
+</div></section>
+
+<section id="reservar" style="padding-top:0"><div class="wrap">
+  <h2>Reserva por SMS</h2>
+  <p class="sub">Elige servicio, día y hora. Se abrirá tu app de mensajes con la solicitud lista para enviar. La cita queda sujeta a la confirmación de Antony.</p>
+  <form id="f">
+    <label>Nombre<input id="n" autocomplete="name" placeholder="Tu nombre"></label>
+    <label>Servicio
+      <select id="s"><option>Corte + barba (40 €)</option><option>Corte (25 €)</option></select>
+    </label>
+    <div class="row">
+      <label>Día<input id="d" type="date"></label>
+      <label>Hora<input id="h" type="time"></label>
+    </div>
+    <div class="err" id="e"></div>
+    <button class="btn" type="submit">Solicitar cita por SMS</button>
+    <span class="note">Recibirás la confirmación de Antony por mensaje.</span>
+  </form>
+</div></section>
+
+<footer><div class="wrap">
+  <span>© AC Barber Club · Antony Castellanos</span>
+  <span><a href="https://antonycastellanos.com">antonycastellanos.com</a> · <a href="https://www.instagram.com/antonycastellanos_/" target="_blank" rel="noopener">@antonycastellanos_</a></span>
+</div></footer>
+
+<script>
+var PHONE="+34678429254";
+var d=document.getElementById("d");
+d.min=new Date().toISOString().slice(0,10);
+document.getElementById("f").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var n=document.getElementById("n").value.trim(),h=document.getElementById("h").value,s=document.getElementById("s").value,e=document.getElementById("e");
+  if(!n||!d.value||!h){e.textContent="Completa nombre, día y hora.";return}
+  e.textContent="";
+  var p=d.value.split("-"),fecha=p[2]+"/"+p[1]+"/"+p[0];
+  var msg="Hola Antony, soy "+n+". Quisiera reservar: "+s+", el "+fecha+" a las "+h+". ¿Me confirmas? Gracias.";
+  window.location.href="sms:"+PHONE+"?&body="+encodeURIComponent(msg);
+});
+(function(){var s=document.getElementById("servicios"),hr=s.querySelector(".hair"),cl=s.querySelector(".cut-line"),c=document.getElementById("clip"),t=false;
+if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+function u(){t=false;var r=s.getBoundingClientRect(),n=s.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/n)),y=p*100,a=p*Math.PI*10;
+hr.style.clipPath="inset("+y+"% 0 0 0)";cl.style.top=y+"%";c.style.top=y+"%";c.style.left=(50+Math.sin(a)*40)+"%";
+c.style.transform="translate(-50%,-100%) rotate("+(Math.cos(a)*9)+"deg)";
+var v=(p>.004&&p<.996)?1:0;c.style.opacity=v;cl.style.opacity=v}
+function q(){if(!t){t=true;requestAnimationFrame(u)}}
+addEventListener("scroll",q,{passive:true});addEventListener("resize",q);u()})();
+</script>
+</body>
+</html>
