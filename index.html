@@ -82,6 +82,8 @@ h2{font-size:clamp(2.4rem,5.5vw,4rem);margin-bottom:14px}
 @media(max-width:700px){.svc{grid-template-columns:1fr auto}.svc .btn{grid-column:1/-1;width:100%;text-align:center}.svc .m{grid-row:1;grid-column:2}}
 .old{color:var(--muted);text-decoration:line-through;font:400 .95rem var(--sans);margin-right:8px}
 .tag.alt{color:#14110b;background:var(--gold)}.tag+.tag{margin-left:6px}
+.bk-bars{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bar{border:1px solid var(--lined);background:#fff;color:var(--ink);text-align:left;padding:13px 12px;border-radius:2px;cursor:pointer;font:600 .92rem var(--sans);line-height:1.25}.bar small{display:block;font-weight:500;font-size:.72rem;color:#7a7466;margin-top:4px}.bar.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}.bar.on small{color:#c9c2b0}.bk-err{color:#9b2c2c;font-size:.85rem;margin:12px 0 0}.bk-err a{color:inherit;text-decoration:underline}.bk-done h3{font:600 2rem/1.1 var(--serif);margin:6px 0 10px}.bk-done p{margin:0 0 12px;color:#4b463b;font-size:.95rem}.bk-done .btn.line{color:var(--ink);border-color:var(--ink)}.bk-done .big{font:600 1.15rem var(--sans);color:var(--ink);margin:14px 0 20px;padding:14px;background:#fff;border-left:3px solid var(--gold)}.bk-done .btn{display:block;text-align:center;text-decoration:none;margin-top:10px;width:100%;box-sizing:border-box}#days.ld{opacity:.55}
+.bk-hint{font-size:.78rem;color:#6b665a;margin:10px 0 0}
 .bk-who{margin:12px 0 0;padding:12px 14px;background:#fff;border-left:3px solid var(--gold);font-size:.85rem;color:#4b463b}
 .bk-who[hidden],#adrw[hidden]{display:none}
 .wa{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:60;width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.45);transition:transform .2s}
@@ -167,7 +169,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
   <div class="fchips" role="group" aria-label="Filtrar servicios">
     <button class="fchip on" type="button" data-cat="all">Todos</button><button class="fchip" type="button" data-cat="cortes">Cortes</button><button class="fchip" type="button" data-cat="barba">Barba</button><button class="fchip" type="button" data-cat="packs">Packs</button><button class="fchip" type="button" data-cat="facial">Facial</button><button class="fchip" type="button" data-cat="domicilio">A domicilio</button>
   </div>
-  <div id="lista"><article class="svc" data-id="corte-caballero" data-cat="cortes" data-name="Corte caballero" data-price="16,99 €" data-dur="25 min"><div><div><span class="tag alt">Rebajado</span></div><h3>Corte caballero</h3><p class="d">Corte realizado con más detalle.</p></div><div class="m"><span class="p"><s class="old">19,99 €</s>16,99 €</span><span class="t">25 min</span></div><button class="btn line sm" type="button" data-book="corte-caballero">Reservar</button></article><article class="svc" data-id="otro-corte-barba" data-cat="packs" data-name="Corte de cabello + barba con uno de nuestros barberos especializados" data-price="29,99 €" data-dur="" data-who="otro"><div><div><span class="tag alt">Rebajado</span><span class="tag">Reserva directa</span></div><h3>Corte de cabello + barba con uno de nuestros barberos especializados</h3><p class="d">Corte de pelo y arreglo de barba con uno de nuestros barberos especializados. Reserva directa con él.</p></div><div class="m"><span class="p"><s class="old">34,99 €</s>29,99 €</span><span class="t">Directo</span></div><button class="btn line sm" type="button" data-book="otro-corte-barba">Reservar</button></article><article class="svc" data-id="antony-corte" data-cat="cortes" data-name="Corte de cabello con Antony Castellanos" data-price="25 €" data-dur="40 min"><div><div><span class="tag">Con Antony</span></div><h3>Corte de cabello con Antony Castellanos</h3><p class="d">Corte de pelo a medida con Antony, con acabado limpio.</p></div><div class="m"><span class="p">25 €</span><span class="t">40 min</span></div><button class="btn line sm" type="button" data-book="antony-corte">Reservar</button></article><article class="svc" data-id="antony-corte-barba" data-cat="packs" data-name="Corte de cabello + barba con Antony Castellanos" data-price="40 €" data-dur="45 min"><div><div><span class="tag">Con Antony</span></div><h3>Corte de cabello + barba con Antony Castellanos</h3><p class="d">Corte de pelo y arreglo de barba, el servicio completo.</p></div><div class="m"><span class="p">40 €</span><span class="t">45 min</span></div><button class="btn line sm" type="button" data-book="antony-corte-barba">Reservar</button></article><article class="svc" data-id="business" data-cat="packs" data-name="Servicio «Business Men»" data-price="120 €" data-dur="1 h"><div><h3>Servicio «Business Men»</h3><p class="d">Paquete completo «Business Men».</p></div><div class="m"><span class="p">120 €</span><span class="t">1 h</span></div><button class="btn line sm" type="button" data-book="business">Reservar</button></article><article class="svc" data-id="domicilio" data-cat="domicilio" data-name="Servicio a domicilio" data-price="200 €" data-dur="A domicilio" data-home="1"><div><h3>Servicio a domicilio</h3><p class="d">Llevamos la barbería a donde tú estés.</p></div><div class="m"><span class="p">200 €</span><span class="t">A domicilio</span></div><button class="btn line sm" type="button" data-book="domicilio">Reservar</button></article><article class="svc" data-id="corte-barba" data-cat="barba" data-name="Corte barba" data-price="15 €" data-dur="15 min"><div><h3>Corte barba</h3><p class="d">Servicio de perfilado de barba con uno de nuestros especialistas.</p></div><div class="m"><span class="p">15 €</span><span class="t">15 min</span></div><button class="btn line sm" type="button" data-book="corte-barba">Reservar</button></article><article class="svc" data-id="facial" data-cat="facial" data-name="Limpieza facial" data-price="50 €" data-dur="30 min"><div><h3>Limpieza facial</h3><p class="d">Servicio de limpieza facial.</p></div><div class="m"><span class="p">50 €</span><span class="t">30 min</span></div><button class="btn line sm" type="button" data-book="facial">Reservar</button></article></div>
+  <div id="lista"><article class="svc" data-id="corte-caballero" data-cat="cortes" data-name="Corte caballero" data-price="16,99 €" data-dur="25 min" data-bar="otro" data-min="25"><div><div><span class="tag alt">Rebajado</span></div><h3>Corte caballero</h3><p class="d">Corte realizado con más detalle.</p></div><div class="m"><span class="p"><s class="old">19,99 €</s>16,99 €</span><span class="t">25 min</span></div><button class="btn line sm" type="button" data-book="corte-caballero">Reservar</button></article><article class="svc" data-id="otro-corte-barba" data-cat="packs" data-name="Corte de cabello + barba con uno de nuestros barberos especializados" data-price="29,99 €" data-dur="" data-bar="otro" data-min="30"><div><div><span class="tag alt">Rebajado</span><span class="tag">Reserva directa</span></div><h3>Corte de cabello + barba con uno de nuestros barberos especializados</h3><p class="d">Corte de pelo y arreglo de barba con uno de nuestros barberos especializados. Reserva directa con él.</p></div><div class="m"><span class="p"><s class="old">34,99 €</s>29,99 €</span><span class="t">Directo</span></div><button class="btn line sm" type="button" data-book="otro-corte-barba">Reservar</button></article><article class="svc" data-id="antony-corte" data-cat="cortes" data-name="Corte de cabello con Antony Castellanos" data-price="25 €" data-dur="40 min" data-bar="antony" data-min="40"><div><div><span class="tag">Con Antony</span></div><h3>Corte de cabello con Antony Castellanos</h3><p class="d">Corte de pelo a medida con Antony, con acabado limpio.</p></div><div class="m"><span class="p">25 €</span><span class="t">40 min</span></div><button class="btn line sm" type="button" data-book="antony-corte">Reservar</button></article><article class="svc" data-id="antony-corte-barba" data-cat="packs" data-name="Corte de cabello + barba con Antony Castellanos" data-price="40 €" data-dur="45 min" data-bar="antony" data-min="45"><div><div><span class="tag">Con Antony</span></div><h3>Corte de cabello + barba con Antony Castellanos</h3><p class="d">Corte de pelo y arreglo de barba, el servicio completo.</p></div><div class="m"><span class="p">40 €</span><span class="t">45 min</span></div><button class="btn line sm" type="button" data-book="antony-corte-barba">Reservar</button></article><article class="svc" data-id="business" data-cat="packs" data-name="Servicio «Business Men»" data-price="120 €" data-dur="1 h" data-bar="antony" data-min="60"><div><h3>Servicio «Business Men»</h3><p class="d">Paquete completo «Business Men».</p></div><div class="m"><span class="p">120 €</span><span class="t">1 h</span></div><button class="btn line sm" type="button" data-book="business">Reservar</button></article><article class="svc" data-id="domicilio" data-cat="domicilio" data-name="Servicio a domicilio" data-price="200 €" data-dur="A domicilio" data-home="1" data-bar="antony" data-min="60"><div><h3>Servicio a domicilio</h3><p class="d">Llevamos la barbería a donde tú estés.</p></div><div class="m"><span class="p">200 €</span><span class="t">A domicilio</span></div><button class="btn line sm" type="button" data-book="domicilio">Reservar</button></article><article class="svc" data-id="corte-barba" data-cat="barba" data-name="Corte barba" data-price="15 €" data-dur="15 min" data-bar="antony otro" data-min="15"><div><h3>Corte barba</h3><p class="d">Servicio de perfilado de barba con uno de nuestros especialistas.</p></div><div class="m"><span class="p">15 €</span><span class="t">15 min</span></div><button class="btn line sm" type="button" data-book="corte-barba">Reservar</button></article><article class="svc" data-id="facial" data-cat="facial" data-name="Limpieza facial" data-price="50 €" data-dur="30 min" data-bar="antony otro" data-min="30"><div><h3>Limpieza facial</h3><p class="d">Servicio de limpieza facial.</p></div><div class="m"><span class="p">50 €</span><span class="t">30 min</span></div><button class="btn line sm" type="button" data-book="facial">Reservar</button></article></div>
 </div></section>
 
 <section class="light" id="galeria"><div class="wrap">
@@ -213,24 +215,32 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
   <div class="bk-bg" data-close></div>
   <aside class="bk-panel" role="dialog" aria-modal="true" aria-labelledby="bkt" tabindex="-1">
     <button class="bk-x" type="button" data-close aria-label="Cerrar">×</button>
-    <p class="eyebrow">Reserva por WhatsApp</p>
+    <p class="eyebrow" id="eyb">Reserva por WhatsApp</p>
     <h2 id="bkt">Reserva tu cita</h2>
+    <div id="bkf">
+    <span class="bk-l" style="margin-top:20px">Barbero</span><div class="bk-bars" id="bars" role="group" aria-label="Elige barbero"></div><p class="bk-hint">Cada barbero tiene su propia agenda: puedes reservar la misma hora con cualquiera de los dos.</p>
     <label for="sv">Servicio</label><select id="sv"></select>
     <p class="bk-who" id="who" hidden></p>
     <div id="adrw" hidden><label for="adr">Dirección del servicio</label><input id="adr" autocomplete="street-address" placeholder="Calle, número y piso"></div>
     <span class="bk-l">Día</span><div class="days" id="days"></div>
     <span class="bk-l">Hora</span><div class="times" id="times"><p>Elige primero un día.</p></div>
     <label for="nm">Tu nombre</label><input id="nm" autocomplete="name" placeholder="Nombre y apellido">
+    <div id="tlw" hidden><label for="tl">Tu teléfono</label><input id="tl" type="tel" inputmode="tel" autocomplete="tel" placeholder="Para confirmarte la cita"></div>
     <div class="bk-sum" id="sum"></div>
+    <p class="bk-err" id="err" hidden></p>
     <button class="btn gold" type="button" id="go" disabled>Solicitar cita por WhatsApp</button>
-    <p class="bk-note">Se abrirá WhatsApp con la solicitud lista para enviar. La cita queda sujeta a la confirmación de Antony.</p>
+    <p class="bk-note">Se abrirá WhatsApp con la solicitud lista para enviar. La cita queda sujeta a la confirmación de <span id="bnote">Antony</span>.</p>
+    </div>
+    <div class="bk-done" id="done" hidden></div>
   </aside>
 </div>
 
 <script>
 (function(){
 var PHONE="+34632293632";
-var TEL_OTRO=""; // móvil del otro barbero (vacío = las solicitudes llegan a Antony)
+var BARBERS={antony:{name:"Antony Castellanos",short:"Antony",tel:PHONE,sub:"Agenda propia"},
+ otro:{name:"Barbero especializado",short:"el barbero",tel:"",sub:"Agenda propia"}}; // otro.tel: móvil del otro barbero (vacío = las solicitudes llegan al móvil de la barbería)
+var API="https://script.google.com/macros/s/AKfycbwL40ql_vWIaAmhdoOyrmVSQUK-KxbPmdRdI4pxSF3izDx5oYfsRV2s_A5XhZGEQmLC/exec"; // URL de la agenda (Google Apps Script). Vacío = solo WhatsApp
 var G={KEY:"",PLACE_ID:"",RATING:5,COUNT:36};
 function $(s){return document.querySelector(s)}function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
 var nav=$("#nav");function sc(){nav.classList.toggle("solid",window.scrollY>40)}addEventListener("scroll",sc,{passive:true});sc();
@@ -238,28 +248,54 @@ $$(".fchip").forEach(function(b){b.addEventListener("click",function(){$$(".fchi
 var td=new Date().getDay();$$(".hours li").forEach(function(l){if(l.dataset.days.split(",").indexOf(String(td))>-1)l.classList.add("today")});
 /* reservas */
 var adr=$("#adr"),adrw=$("#adrw"),who=$("#who"),bk=$("#bk"),sv=$("#sv"),dEl=$("#days"),tEl=$("#times"),nm=$("#nm"),go=$("#go"),sum=$("#sum"),last=null,day=null,time=null;
-var rows=$$(".svc");rows.forEach(function(r){var o=document.createElement("option");o.value=r.dataset.id;o.textContent=r.dataset.name+" · "+r.dataset.price+(r.dataset.dur?" · "+r.dataset.dur:"");sv.appendChild(o)});
+var rows=$$(".svc"),barEl=$("#bars"),bnote=$("#bnote"),bar="antony",tl=$("#tl"),err=$("#err"),bkf=$("#bkf"),done=$("#done"),busy={antony:[],otro:[]},busyAt={};
+if(API){$("#tlw").hidden=false;$("#eyb").textContent="Reserva online";go0()}
+function go0(){$("#go").textContent="Reservar cita"}
+Object.keys(BARBERS).forEach(function(k){var b=document.createElement("button");b.type="button";b.className="bar";b.dataset.b=k;b.innerHTML=BARBERS[k].name+"<small>"+BARBERS[k].sub+"</small>";b.addEventListener("click",function(){setBar(k)});barEl.appendChild(b)});
+function ofBar(r,k){return(r.dataset.bar||"antony").split(" ").indexOf(k)>-1}
+function fillSv(keep){sv.innerHTML="";rows.forEach(function(r){if(!ofBar(r,bar))return;var o=document.createElement("option");o.value=r.dataset.id;o.textContent=r.dataset.name+" · "+r.dataset.price+(r.dataset.dur?" · "+r.dataset.dur:"");sv.appendChild(o)});var ok=keep&&rows.some(function(r){return r.dataset.id===keep&&ofBar(r,bar)});sv.value=ok?keep:sv.options[0].value}
+function setBar(k,keep){bar=k;$$(".bar").forEach(function(x){x.classList.toggle("on",x.dataset.b===k)});bnote.textContent=BARBERS[k].short;fillSv(keep||sv.value);sync();if(API){refresh();loadBusy(k).then(refresh)}}
 function slots(d){var g=d.getDay();if(g===0)return[];var e=g===6?17:18,a=[];for(var h=10;h<=e;h++){a.push(h+":00");if(h<e)a.push(h+":30")}return a}
+function pad(n){return(n<10?"0":"")+n}function ymd(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function wall(d,t){var p=t.split(":");return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),+p[0],+p[1])}
+function mins(){var r=cur();return r?(+r.dataset.min||30):30}
+function isFree(d,t){if(!API)return true;var a=wall(d,t),e=a+mins()*6e4;return!busy[bar].some(function(b){return a<b.e&&e>b.s})}
+function loadBusy(k,force){if(!API)return Promise.resolve();if(!force&&busyAt[k]&&Date.now()-busyAt[k]<30000)return Promise.resolve();dEl.classList.add("ld");return fetch(API+"?action=busy&barber="+k).then(function(r){return r.json()}).then(function(d){if(d&&d.ok){busy[k]=d.busy||[];busyAt[k]=Date.now()}}).catch(function(){}).then(function(){dEl.classList.remove("ld")})}
+function refresh(){var kd=day?+day:0,kt=time;renderDays(kd,kt)}
 function fut(d,t){var p=t.split(":"),x=new Date(d);x.setHours(+p[0],+p[1],0,0);return x>new Date()}
 function fmt(d,o){return d.toLocaleDateString("es-ES",o)}
 function cur(){return rows.filter(function(x){return x.dataset.id===sv.value})[0]}
-function sync(){var r=cur();adrw.hidden=!r.dataset.home;if(r.dataset.who){who.hidden=false;who.textContent="Esta cita se solicita directamente al otro barbero, sin pasar por Antony. Te la confirma él."}else{who.hidden=true}upd()}
-function upd(){var r=cur();var ok=sv.value&&day&&time&&nm.value.trim().length>1&&(!r.dataset.home||adr.value.trim().length>4);go.disabled=!ok;sum.textContent=(day&&time)?fmt(day,{weekday:"long",day:"numeric",month:"long"})+" · "+time:""}
-function renderTimes(){tEl.innerHTML="";var s=slots(day).filter(function(t){return fut(day,t)});if(!s.length){tEl.innerHTML="<p>No quedan horas este día.</p>";return}
+function sync(){var r=cur();adrw.hidden=!r.dataset.home;if(bar!=="antony"){who.hidden=false;who.textContent="Esta cita se solicita directamente a "+BARBERS[bar].name+", sin pasar por Antony. Te la confirma él."}else{who.hidden=true}upd()}
+function upd(){var r=cur();var ok=sv.value&&day&&time&&nm.value.trim().length>1&&(!r.dataset.home||adr.value.trim().length>4)&&(!API||tl.value.replace(/\D/g,"").length>=9);go.disabled=!ok;sum.textContent=(day&&time)?fmt(day,{weekday:"long",day:"numeric",month:"long"})+" · "+time:""}
+function renderTimes(){tEl.innerHTML="";var s=slots(day).filter(function(t){return fut(day,t)&&isFree(day,t)});if(!s.length){tEl.innerHTML="<p>No quedan horas libres este día.</p>";return}
 s.forEach(function(t){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=t;b.addEventListener("click",function(){time=t;$$("#times .chip").forEach(function(x){x.classList.toggle("on",x===b)});upd()});tEl.appendChild(b)})}
-function renderDays(){dEl.innerHTML="";day=null;time=null;tEl.innerHTML="<p>Elige primero un día.</p>";var d=new Date();d.setHours(0,0,0,0);var n=0;
-while(n<14){if(d.getDay()!==0){(function(dd){var has=slots(dd).some(function(t){return fut(dd,t)});var b=document.createElement("button");b.type="button";b.className="chip day";b.disabled=!has;
+function renderDays(kd,kt){dEl.innerHTML="";day=null;time=null;tEl.innerHTML="<p>Elige primero un día.</p>";var d=new Date();d.setHours(0,0,0,0);var n=0;
+while(n<14){if(d.getDay()!==0){(function(dd){var has=slots(dd).some(function(t){return fut(dd,t)&&isFree(dd,t)});var b=document.createElement("button");b.type="button";b.className="chip day";b.disabled=!has;
 b.innerHTML="<small>"+fmt(dd,{weekday:"short"}).replace(".","")+"</small><b>"+dd.getDate()+"</b><small>"+fmt(dd,{month:"short"}).replace(".","")+"</small>";
-b.addEventListener("click",function(){day=dd;time=null;$$("#days .chip").forEach(function(x){x.classList.toggle("on",x===b)});renderTimes();upd()});dEl.appendChild(b)})(new Date(d));n++}d.setDate(d.getDate()+1)}
-upd()}
-function openB(id){last=document.activeElement;sv.value=id||sv.value||rows[0].dataset.id;renderDays();sync();bk.classList.add("open");bk.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";setTimeout(function(){bk.querySelector(".bk-panel").focus()},50)}
+b.addEventListener("click",function(){day=dd;time=null;$$("#days .chip").forEach(function(x){x.classList.toggle("on",x===b)});renderTimes();upd()});dEl.appendChild(b);if(kd&&+dd===kd&&has)b.click()})(new Date(d));n++}d.setDate(d.getDate()+1)}
+if(kt)$$("#times .chip").forEach(function(x){if(x.textContent===kt)x.click()});upd()}
+function openB(id){last=document.activeElement;var r0=id&&rows.filter(function(x){return x.dataset.id===id})[0],k=bar;if(r0&&!ofBar(r0,k))k=(r0.dataset.bar||"antony").split(" ")[0];done.hidden=true;bkf.hidden=false;err.hidden=true;go.textContent=API?"Reservar cita":"Solicitar cita por WhatsApp";renderDays();setBar(k,id||sv.value);bk.classList.add("open");bk.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";setTimeout(function(){bk.querySelector(".bk-panel").focus()},50)}
 function closeB(){bk.classList.remove("open");bk.setAttribute("aria-hidden","true");document.body.style.overflow="";if(last&&last.focus)last.focus()}
 document.addEventListener("click",function(e){var t=e.target.closest("[data-book]");if(t){e.preventDefault();openB(t.dataset.book||null);return}if(e.target.closest("[data-close]"))closeB()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&bk.classList.contains("open"))closeB()});
-nm.addEventListener("input",upd);adr.addEventListener("input",upd);sv.addEventListener("change",sync);
-go.addEventListener("click",function(){var r=cur(),otro=!!r.dataset.who,tel=otro&&TEL_OTRO?TEL_OTRO:PHONE,hi=otro&&TEL_OTRO?"Hola, soy ":"Hola Antony, soy ";
-var msg=hi+nm.value.trim()+". Quisiera reservar: "+r.dataset.name+" ("+r.dataset.price+"), el "+fmt(day,{weekday:"long",day:"numeric",month:"long"})+" a las "+time+"."+(r.dataset.home?" Dirección: "+adr.value.trim()+".":"")+" ¿Me confirmas? Gracias.";
-var url="https://wa.me/"+tel.replace(/\D/g,"")+"?text="+encodeURIComponent(msg);if(!window.open(url,"_blank","noopener"))window.location.href=url});
+nm.addEventListener("input",upd);adr.addEventListener("input",upd);sv.addEventListener("change",function(){sync();if(API)refresh()});tl.addEventListener("input",upd);
+function waUrl(r,intro){var B=BARBERS[bar],tel=B.tel||PHONE,hi=bar==="antony"?"Hola Antony, soy ":"Hola, soy ";
+var msg=hi+nm.value.trim()+". "+intro+(bar==="antony"?"":" con "+B.name)+": "+r.dataset.name+" ("+r.dataset.price+"), el "+fmt(day,{weekday:"long",day:"numeric",month:"long"})+" a las "+time+"."+(r.dataset.home?" Dirección: "+adr.value.trim()+".":"")+" ¿Me confirmas? Gracias.";
+return"https://wa.me/"+tel.replace(/\D/g,"")+"?text="+encodeURIComponent(msg)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+go.addEventListener("click",function(){var r=cur();
+if(!API){var url=waUrl(r,"Quisiera reservar");if(!window.open(url,"_blank","noopener"))window.location.href=url;return}
+go.disabled=true;go.textContent="Enviando…";err.hidden=true;
+var q=["action=book","barber="+bar,"svc="+encodeURIComponent(r.dataset.id),"name="+encodeURIComponent(r.dataset.name),"price="+encodeURIComponent(r.dataset.price),"min="+mins(),"date="+ymd(day),"time="+time,"cli="+encodeURIComponent(nm.value.trim()),"tel="+encodeURIComponent(tl.value.trim()),"addr="+encodeURIComponent(r.dataset.home?adr.value.trim():"")].join("&");
+fetch(API+"?"+q).then(function(x){return x.json()}).then(function(d){
+ if(d&&d.ok){var B=BARBERS[bar],when=fmt(day,{weekday:"long",day:"numeric",month:"long"})+" · "+time;
+  done.innerHTML='<h3>Solicitud enviada</h3><p>Tu hora ya está reservada. <b>'+esc(B.name)+'</b> la confirmará en cuanto pueda.</p><div class="big">'+esc(r.dataset.name)+'<br>'+esc(when)+'</div><p>Para avisar antes, puedes escribirle también por WhatsApp (opcional).</p><a class="btn gold" href="'+waUrl(r,"Acabo de reservar en la web")+'" target="_blank" rel="noopener">Avisar por WhatsApp</a><button class="btn line" type="button" data-close>Cerrar</button>';
+  bkf.hidden=true;done.hidden=false;busyAt[bar]=0;return}
+ go.textContent="Reservar cita";
+ if(d&&d.error==="busy"){err.textContent="Esa hora acaba de ocuparse. Elige otra, por favor.";loadBusy(bar,true).then(refresh)}
+ else{err.textContent=(d&&d.msg)||"No hemos podido guardar la cita. Inténtalo de nuevo."}
+ err.hidden=false;upd()
+}).catch(function(){go.textContent="Reservar cita";err.innerHTML='No hemos podido conectar. Puedes pedir la cita directamente <a href="'+waUrl(r,"Quisiera reservar")+'" target="_blank" rel="noopener">por WhatsApp</a>.';err.hidden=false;upd()})});
 /* valoración de Google: respaldo fijo; con KEY se actualiza en vivo */
 function show(r,c){var n=Number(r);if(!n)return;var v=n.toFixed(1).replace(".",",");$$("[data-rv]").forEach(function(e){e.textContent=v});
 $$("[data-rc]").forEach(function(e){e.textContent=c>0?Number(c).toLocaleString("es-ES")+" valoraciones en Google":"Valoración en Google"});
