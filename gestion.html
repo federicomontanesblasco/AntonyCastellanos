@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Gestión de citas · AC Barber Club</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--ink:#0b0a08;--paper:#f6f2ea;--gold:#c9a15a;--serif:'Cormorant Garamond',Georgia,serif;--sans:Inter,system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--ink);color:var(--paper);font:400 1rem/1.55 var(--sans);-webkit-font-smoothing:antialiased;display:flex;justify-content:center;padding:28px 18px}
+main{width:100%;max-width:460px}
+.brand{font:600 1.5rem var(--serif);letter-spacing:.06em;text-transform:uppercase;margin:6px 0 2px}
+.sub{font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:0 0 28px}
+h1{font:600 2.3rem/1.05 var(--serif);margin:0 0 16px}
+.card{background:#15130f;border:1px solid rgba(255,255,255,.12);border-left:3px solid var(--gold);padding:18px 18px;margin:0 0 22px;border-radius:2px}
+.card b{font-size:1.15rem}.card p{margin:6px 0 0;color:#d8d2c2}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;font:600 .8rem var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:17px 20px;border:1px solid currentColor;border-radius:3px;background:none;color:var(--paper);cursor:pointer;margin:0 0 12px}
+.btn.ok{background:#25a05a;border-color:#25a05a;color:#fff}
+.btn.no{color:#e58c8c;border-color:#8a3b3b}
+.btn.wa{background:#25D366;border-color:#25D366;color:#06210f}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#14110b}
+.btn:disabled{opacity:.5}
+.msg{color:#cfc8b6;margin:0 0 16px}.err{color:#e58c8c}
+.tag{display:inline-block;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;padding:5px 10px;border-radius:2px;margin:0 0 14px}
+.tag.p{background:#4a3a14;color:#f0c97a}.tag.c{background:#12361f;color:#7fe0a5}.tag.r{background:#3d1717;color:#f0a0a0}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">Antony Castellanos</div>
+  <p class="sub">AC Barber Club · Gestión de citas</p>
+  <div id="app"><p class="msg">Cargando la cita…</p></div>
+</main>
+<script>
+(function(){
+var API="https://script.google.com/macros/s/AKfycbwL40ql_vWIaAmhdoOyrmVSQUK-KxbPmdRdI4pxSF3izDx5oYfsRV2s_A5XhZGEQmLC/exec";
+var q=new URLSearchParams(location.search),B=q.get("b"),ID=q.get("id"),T=q.get("t");
+var app=document.getElementById("app"),d=null;
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function call(a){return fetch(API+"?action="+a+"&b="+encodeURIComponent(B)+"&id="+encodeURIComponent(ID)+"&t="+encodeURIComponent(T)).then(function(r){return r.json()})}
+function phone(p){var s=String(p).replace(/[^\d+]/g,"");if(s.indexOf("+")===0)return s.slice(1);if(s.indexOf("00")===0)return s.slice(2);if(s.length===9)return"34"+s;return s}
+function wa(text){return"https://wa.me/"+phone(d.tel)+"?text="+encodeURIComponent(text)}
+function me(){return d.barber==="Antony"?"Antony":d.barber}
+function card(){return '<div class="card"><b>'+esc(d.when)+'</b><p>'+esc(d.svc)+' ('+esc(d.price)+')</p><p>Cliente: '+esc(d.cli)+'<br>Teléfono: <a href="tel:'+esc(d.tel)+'">'+esc(d.tel)+'</a></p><p>Agenda: '+esc(d.barber)+'</p></div>'}
+function err(m){app.innerHTML='<h1>Ups</h1><p class="msg err">'+esc(m)+'</p>'}
+function show(){
+ if(d.state==="CONFIRMADA"){
+  app.innerHTML='<span class="tag c">Confirmada</span><h1>Cita confirmada</h1>'+card()+
+  (d.mailed?'<p class="msg">✓ Se ha enviado un email de confirmación al cliente.</p>':'<p class="msg">El cliente no dejó email. Avísale con un toque:</p>')+
+  '<a class="btn wa" target="_blank" rel="noopener" href="'+wa("Hola "+d.cli+", soy "+me()+" de AC Barber Club. Tu cita está confirmada: "+d.svc+", "+d.when+". Te esperamos en C/ dels Centelles, 40. Si no puedes venir, avísame, por favor.")+'">Avisar al cliente por WhatsApp</a>';
+  return}
+ if(d.state==="RECHAZADA"){
+  app.innerHTML='<span class="tag r">Rechazada</span><h1>Cita rechazada</h1>'+card()+
+  (d.mailed?'<p class="msg">✓ Se ha avisado al cliente por email.</p>':'')+
+  '<p class="msg">La hora ha quedado libre en el calendario.</p><a class="btn wa" target="_blank" rel="noopener" href="'+wa("Hola "+d.cli+", soy "+me()+" de AC Barber Club. Lo siento, no puedo atenderte "+d.when+". ¿Te viene bien otro día u hora? También puedes reservar en antonycastellanos.com")+'">Avisar al cliente por WhatsApp</a>';
+  return}
+ app.innerHTML='<span class="tag p">Pendiente</span><h1>Nueva cita</h1>'+card()+
+  '<button class="btn ok" id="ok" type="button">Confirmar cita</button><button class="btn no" id="no" type="button">Rechazar</button><p class="msg" id="st"></p>';
+ document.getElementById("ok").onclick=function(){act("confirm")};
+ document.getElementById("no").onclick=function(){if(confirm("¿Rechazar esta cita? La hora quedará libre."))act("reject")};
+}
+function act(a){var b=document.querySelectorAll(".btn");b.forEach(function(x){x.disabled=true});document.getElementById("st").textContent="Guardando…";
+ call(a).then(function(r){if(!r.ok){err(r.msg||"No se ha podido guardar.");return}d=r;show()}).catch(function(){err("No hemos podido conectar. Inténtalo de nuevo.")})}
+if(!API||!B||!ID||!T){err("Enlace incompleto. Abre el enlace del email de nueva cita.")}
+else call("info").then(function(r){if(!r.ok){err(r.msg||"Enlace no válido.");return}d=r;show()}).catch(function(){err("No hemos podido conectar. Inténtalo de nuevo.")});
+})();
+</script>
+</body>
+</html>

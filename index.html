@@ -225,6 +225,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
     <span class="bk-l">Día</span><div class="days" id="days"></div>
     <span class="bk-l">Hora</span><div class="times" id="times"><p>Elige primero un día.</p></div>
     <label for="nm">Tu nombre</label><input id="nm" autocomplete="name" placeholder="Nombre y apellido">
+    <div id="mlw" hidden><label for="ml">Tu email <span style="text-transform:none;letter-spacing:0;font-weight:400">(opcional)</span></label><input id="ml" type="email" inputmode="email" autocomplete="email" placeholder="Para recibir la confirmación por correo"></div>
     <div id="tlw" hidden><label for="tl">Tu teléfono</label><input id="tl" type="tel" inputmode="tel" autocomplete="tel" placeholder="Para confirmarte la cita"></div>
     <div class="bk-sum" id="sum"></div>
     <p class="bk-err" id="err" hidden></p>
@@ -249,7 +250,7 @@ var td=new Date().getDay();$$(".hours li").forEach(function(l){if(l.dataset.days
 /* reservas */
 var adr=$("#adr"),adrw=$("#adrw"),who=$("#who"),bk=$("#bk"),sv=$("#sv"),dEl=$("#days"),tEl=$("#times"),nm=$("#nm"),go=$("#go"),sum=$("#sum"),last=null,day=null,time=null;
 var rows=$$(".svc"),barEl=$("#bars"),bnote=$("#bnote"),bar="antony",tl=$("#tl"),err=$("#err"),bkf=$("#bkf"),done=$("#done"),busy={antony:[],otro:[]},busyAt={};
-if(API){$("#tlw").hidden=false;$("#eyb").textContent="Reserva online";go0()}
+if(API){$("#tlw").hidden=false;$("#mlw").hidden=false;$("#eyb").textContent="Reserva online";go0()}
 function go0(){$("#go").textContent="Reservar cita"}
 Object.keys(BARBERS).forEach(function(k){var b=document.createElement("button");b.type="button";b.className="bar";b.dataset.b=k;b.innerHTML=BARBERS[k].name+"<small>"+BARBERS[k].sub+"</small>";b.addEventListener("click",function(){setBar(k)});barEl.appendChild(b)});
 function ofBar(r,k){return(r.dataset.bar||"antony").split(" ").indexOf(k)>-1}
@@ -286,10 +287,10 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;
 go.addEventListener("click",function(){var r=cur();
 if(!API){var url=waUrl(r,"Quisiera reservar");if(!window.open(url,"_blank","noopener"))window.location.href=url;return}
 go.disabled=true;go.textContent="Enviando…";err.hidden=true;
-var q=["action=book","barber="+bar,"svc="+encodeURIComponent(r.dataset.id),"name="+encodeURIComponent(r.dataset.name),"price="+encodeURIComponent(r.dataset.price),"min="+mins(),"date="+ymd(day),"time="+time,"cli="+encodeURIComponent(nm.value.trim()),"tel="+encodeURIComponent(tl.value.trim()),"addr="+encodeURIComponent(r.dataset.home?adr.value.trim():"")].join("&");
+var q=["action=book","barber="+bar,"svc="+encodeURIComponent(r.dataset.id),"name="+encodeURIComponent(r.dataset.name),"price="+encodeURIComponent(r.dataset.price),"min="+mins(),"date="+ymd(day),"time="+time,"cli="+encodeURIComponent(nm.value.trim()),"tel="+encodeURIComponent(tl.value.trim()),"mail="+encodeURIComponent(($("#ml").value||"").trim()),"addr="+encodeURIComponent(r.dataset.home?adr.value.trim():"")].join("&");
 fetch(API+"?"+q).then(function(x){return x.json()}).then(function(d){
  if(d&&d.ok){var B=BARBERS[bar],when=fmt(day,{weekday:"long",day:"numeric",month:"long"})+" · "+time;
-  done.innerHTML='<h3>Solicitud enviada</h3><p>Tu hora ya está reservada. <b>'+esc(B.name)+'</b> la confirmará en cuanto pueda.</p><div class="big">'+esc(r.dataset.name)+'<br>'+esc(when)+'</div><p>Para avisar antes, puedes escribirle también por WhatsApp (opcional).</p><a class="btn gold" href="'+waUrl(r,"Acabo de reservar en la web")+'" target="_blank" rel="noopener">Avisar por WhatsApp</a><button class="btn line" type="button" data-close>Cerrar</button>';
+  done.innerHTML='<h3>Solicitud enviada</h3><p>Tu hora ya está reservada. <b>'+esc(B.name)+'</b> la confirmará en cuanto pueda y te avisará por WhatsApp o por email.</p><div class="big">'+esc(r.dataset.name)+'<br>'+esc(when)+'</div><p>Para avisar antes, puedes escribirle también por WhatsApp (opcional).</p><a class="btn gold" href="'+waUrl(r,"Acabo de reservar en la web")+'" target="_blank" rel="noopener">Avisar por WhatsApp</a><button class="btn line" type="button" data-close>Cerrar</button>';
   bkf.hidden=true;done.hidden=false;busyAt[bar]=0;return}
  go.textContent="Reservar cita";
  if(d&&d.error==="busy"){err.textContent="Esa hora acaba de ocuparse. Elige otra, por favor.";loadBusy(bar,true).then(refresh)}
